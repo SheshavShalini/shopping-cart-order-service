@@ -1,0 +1,32 @@
+type User{
+userId:Int,
+    firstName:String,
+    lastName:String,,
+    phoneNumber:String,
+    email:String,
+    password:String,
+    orders:[Order]
+}
+
+type Order{
+    orderId:String,
+    orderDetail:String,
+    address:String,
+    price:String,
+    user:[User]
+}
+
+type Query{
+    getUsers:[User],
+    getUser(userId:ID!):User,
+    getOrders:[Order],
+    getOrder(orderId:ID!):Order
+}
+
+type Mutation{
+createUser(firstName:String,lastName:String,phoneNumber:String,email:String,password:String):User,
+    deleteUser(userId:ID!):Boolean
+    createOrder(orderDetail:String,address:String,price:Int,userId:Int):Order
+
+
+}
